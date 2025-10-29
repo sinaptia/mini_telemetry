@@ -1,0 +1,26 @@
+<%= turbo_frame_tag :occurrences do %>
+  <table class="table">
+    <tbody>
+      <tr>
+        <th>Timestamp</th>
+        <td><%= @occurrence.created_at %></td>
+      </tr>
+      <tr>
+        <th>Context</th>
+        <td>
+          <pre><%= JSON.pretty_generate @occurrence.context %></pre>
+        </td>
+      </tr>
+      <tr>
+        <th>Backtrace</th>
+        <td>
+          <pre style="white-space: pre-wrap;"><%= @occurrence.backtrace %></pre>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mt-5">
+    <%= link_to "Back to occurrences", error_occurrences_path(@error, @occurrence), class: "button" %>
+  </div>
+<% end %>

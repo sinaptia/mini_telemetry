@@ -1,0 +1,39 @@
+<div class="level">
+  <div class="level-left">
+    <h1 class="title"><%= @error.error_class %></h1>
+  </div>
+  <div class="level-right">
+    <% unless @error.resolved? %>
+      <%= button_to "Resolve", resolve_error_path(@error), method: :put, class: "button is-success is-light" %>
+    <% end %>
+  </div>
+</div>
+
+<%= render "filters", clear_path: error_path(@error) %>
+
+<table class="table">
+  <tbody>
+    <tr>
+      <th>Error</th>
+      <td><%= @error.error_class %></td>
+    </tr>
+    <tr>
+      <th>Message</th>
+      <td><%= @error.message %></td>
+    </tr>
+    <tr>
+      <th>Severity</th>
+      <td><%= @error.severity %></td>
+    </tr>
+    <tr>
+      <th>Source</th>
+      <td><%= @error.source %></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="subtitle">Occurrences</h2>
+
+<%= turbo_frame_tag :occurrences, src: error_occurrences_path(@error, **filter_param), loading: :lazy do %>
+  Loading...
+<% end %>

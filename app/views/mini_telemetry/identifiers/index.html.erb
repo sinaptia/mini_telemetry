@@ -1,0 +1,26 @@
+<% content_for :title, "Performance" %>
+
+<%= render "filters", clear_path: identifiers_path %>
+
+<% if @identifiers.records.any? %>
+  <table class="table is-hoverable is-fullwidth">
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Duration (P50)</th>
+        <th>Duration (P95)</th>
+        <th>Duration (P99)</th>
+        <th>Throughput</th>
+        <th>Impact score</th>
+        <th>Error rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: "mini_telemetry/identifiers/identifier", collection: @identifiers.records %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="mt-6 has-text-centered is-size-4 has-text-grey">There are no performance insights</div>
+<% end %>
+
+<%= render "mini_telemetry/application/pagination", page: @identifiers %>

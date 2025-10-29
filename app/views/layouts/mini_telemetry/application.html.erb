@@ -1,17 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Mini telemetry</title>
+  <title>MiniTelemetry - <%= content_for(:title) %></title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="turbo-cache-control" content="no-cache">
+
   <%= yield :head %>
 
-  <%= stylesheet_link_tag    "mini_telemetry/application", media: "all" %>
+  <%= stylesheet_link_tag "mini_telemetry/bulma.min" %>
+  <%= stylesheet_link_tag "mini_telemetry/application", media: "all" %>
+  <%= javascript_importmap_tags importmap: MiniTelemetry.importmap %>
 </head>
 <body>
 
-<%= yield %>
+  <section class="section">
+    <div class="container">
+      <%= render "mini_telemetry/application/flashes" %>
+      <%= render "mini_telemetry/application/nav" %>
+      <%= render "mini_telemetry/application/tabs" %>
+      <%= yield %>
+    </div>
+  </section>
 
 </body>
 </html>

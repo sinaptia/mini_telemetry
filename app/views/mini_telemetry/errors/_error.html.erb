@@ -1,0 +1,20 @@
+<tr id="<%= dom_id error %>">
+  <td>
+    <%= link_to error.error_class, error_path(error, **filter_param) %>
+    <div class="has-text-grey"><%= error.message %></div>
+  </td>
+
+  <td><%= error.severity %></td>
+
+  <td><%= error.source %></td>
+
+  <td><%= error.occurrences.where(**@filters).count %></td>
+
+  <td><%= relative_time_in_words error.occurrences.where(**@filters).last.created_at, include_seconds: true %></td>
+
+  <td>
+    <% unless error.resolved? %>
+      <%= button_to "Resolve", resolve_error_path(error), method: :put, class: "button is-success is-light" %>
+    <% end %>
+  </td>
+</tr>

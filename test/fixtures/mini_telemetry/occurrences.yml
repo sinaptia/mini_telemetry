@@ -1,0 +1,34 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  backtrace: |
+    app/controllers/posts_controller.rb:45:in `show'
+    actionpack (8.1.1) lib/action_controller/metal/basic_implicit_render.rb:8:in `send_action'
+    actionpack (8.1.1) lib/action_controller/metal/implicit_render.rb:35:in `send_action'
+    actionpack (8.1.1) lib/abstract_controller/base.rb:224:in `process_action'
+    actionpack (8.1.1) lib/action_controller/metal/rendering.rb:53:in `process_action'
+  context:
+    request_id: 3f9e8a7b-4c2d-4e1f-9a8b-6d5c4e3f2a1b
+    user_id: 42
+    ip_address: 192.168.1.100
+    user_agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
+    params:
+      controller: posts
+      action: show
+      id: "999"
+  error: one
+
+two:
+  backtrace: |
+    app/mailers/user_mailer.rb:12:in `welcome_email'
+    activejob (8.1.1) lib/active_job/execution.rb:51:in `block in perform_now'
+    activejob (8.1.1) lib/active_job/callbacks.rb:131:in `run_callbacks'
+    activejob (8.1.1) lib/active_job/execution.rb:49:in `perform_now'
+    activejob (8.1.1) lib/active_job/base.rb:692:in `block in execute'
+  context:
+    job_id: 7e8d9c6b-5a4c-3d2e-1f0a-9b8c7d6e5f4a
+    job_class: UserMailer
+    queue_name: mailers
+    arguments: [nil, "welcome"]
+    enqueued_at: "2025-10-29 15:20:00 UTC"
+  error: two

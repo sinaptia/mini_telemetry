@@ -1,0 +1,12 @@
+<tr>
+  <td>
+    <%= link_to identifier.name, identifier_path(identifier, **filter_param) %>
+    <div class="has-text-grey"><%= identifier.event_name %></div>
+  </td>
+  <td><%= number_to_human identifier.p50_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+  <td><%= number_to_human identifier.p95_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+  <td><%= number_to_human identifier.p99_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+  <td><%= identifier.throughput(@filters[:created_at]) %></td>
+  <td><%= identifier.impact_score(@filters[:created_at]).round 2 %></td>
+  <td><%= number_to_percentage identifier.error_rate(@filters[:created_at]) %></td>
+</tr>

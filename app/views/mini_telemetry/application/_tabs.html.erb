@@ -1,0 +1,7 @@
+<div class="tabs is-boxed">
+  <ul>
+    <li class="<%= "is-active" if controller_name == "events" %>"><%= link_to "Events", events_path %></li>
+    <li class="<%= "is-active" if controller_name == "errors" %>"><%= link_to "Errors", errors_path %></li>
+    <li class="<%= "is-active" if controller_name == "identifiers" %>"><%= link_to "Performance", identifiers_path %></li>
+  </ul>
+</div>

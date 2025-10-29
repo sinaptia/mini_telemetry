@@ -1,0 +1,9 @@
+<tr>
+  <td>
+    <%= link_to event.identifier.name, event, data: { turbo: false } %>
+    <div class="has-text-grey"><%= event.identifier.event_name %></div>
+  </td>
+  <td><%= event.transaction_id %></td>
+  <td><%= number_to_human event.duration, units: { unit: "ms" } %></td>
+  <td><%= relative_time_in_words event.created_at, include_seconds: true %></td>
+</tr>

@@ -1,0 +1,25 @@
+<% content_for :title, "Events" %>
+
+<%= render "filters", clear_path: events_path %>
+
+<%= turbo_frame_tag :events, data: { turbo: false } do %>
+  <% if @events.records.any? %>
+    <table class="table is-hoverable is-fullwidth">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Transaction ID</th>
+          <th><%= sort_link :duration, "Duration" %></th>
+          <th><%= sort_link :created_at, "Created" %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "mini_telemetry/events/event", collection: @events.records %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="mt-6 has-text-centered is-size-4 has-text-grey">There are no events</div>
+  <% end %>
+
+  <%= render "mini_telemetry/application/pagination", page: @events %>
+<% end %>

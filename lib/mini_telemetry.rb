@@ -1,6 +1,19 @@
-require "mini_telemetry/version"
+require "active_median"
+require "importmap-rails"
+require "stimulus-rails"
+require "turbo-rails"
+
 require "mini_telemetry/engine"
+require "mini_telemetry/version"
 
 module MiniTelemetry
-  # Your code goes here...
+  autoload :ErrorSubscriber, "mini_telemetry/error_subscriber"
+
+  module EventSubscriber
+    autoload :ActionController, "mini_telemetry/event_subscriber/action_controller"
+    autoload :ActiveJob, "mini_telemetry/event_subscriber/active_job"
+    autoload :Base, "mini_telemetry/event_subscriber/base"
+  end
+
+  mattr_accessor :importmap, default: Importmap::Map.new
 end

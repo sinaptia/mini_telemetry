@@ -1,0 +1,43 @@
+<h1 class="title"><%= @event.identifier.name %></h1>
+
+<table class="table">
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <td>
+        <%= @event.identifier.name %>
+        <div class="has-text-grey"><%= @event.identifier.event_name %></div>
+      </td>
+    </tr>
+    <tr>
+      <th>Transaction ID</th>
+      <td><%= @event.transaction_id %></td>
+    </tr>
+    <tr>
+      <th>Duration</th>
+      <td><%= number_to_human @event.duration, units: { unit: "ms" } %></td>
+    </tr>
+    <tr>
+      <th>CPU time</th>
+      <td><%= number_to_human @event.cpu_time, units: { unit: "ms" } %></td>
+    </tr>
+    <tr>
+      <th>GC time</th>
+      <td><%= number_to_human @event.gc_time, units: { unit: "ms" } %></td>
+    </tr>
+    <tr>
+      <th>Idle time</th>
+      <td><%= number_to_human @event.idle_time, units: { unit: "ms" } %></td>
+    </tr>
+    <tr>
+      <th>Allocations</th>
+      <td><%= @event.allocations %></td>
+    </tr>
+    <tr>
+      <th>Payload</th>
+      <td>
+        <pre style="white-space: pre-wrap;"><%= JSON.pretty_generate @event.payload %></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>

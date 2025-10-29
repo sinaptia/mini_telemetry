@@ -1,0 +1,37 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  identifier: one
+  allocations: 15234
+  cpu_time: 42.3
+  duration: 125.7
+  end: 1730563245.892
+  gc_time: 3.1
+  idle_time: 80.3
+  payload:
+    controller: "PostsController"
+    action: "index"
+    format: "html"
+    method: "GET"
+    path: "/posts"
+    status: 200
+    db_runtime: 28.4
+    view_runtime: 54.2
+  time: 1730563245.766
+  transaction_id: 3f9e8a7b-4c2d-4e1f-9a8b-6d5c4e3f2a1b
+
+two:
+  identifier: two
+  allocations: 8421
+  cpu_time: 18.9
+  duration: 234.5
+  end: 1730563267.543
+  gc_time: 1.8
+  idle_time: 213.8
+  payload:
+    job_class: "UserMailer"
+    job_id: "7e8d9c6b-5a4c-3d2e-1f0a-9b8c7d6e5f4a"
+    queue_name: "mailers"
+    arguments: [123, "welcome"]
+  time: 1730563267.309
+  transaction_id: 8c7b6a5d-4e3f-2a1b-0c9d-8e7f6a5b4c3d

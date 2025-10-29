@@ -1,0 +1,21 @@
+<% content_for :title, "Occurrences" %>
+
+<%= turbo_frame_tag :occurrences do %>
+  <% if @occurrences.records.any? %>
+    <table class="table is-hoverable is-fullwidth">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "mini_telemetry/occurrences/occurrence", collection: @occurrences.records %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="mt-6 has-text-centered is-size-4 has-text-grey">There are no occurrences</div>
+  <% end %>
+
+  <%= render "mini_telemetry/application/pagination", page: @occurrences %>
+<% end %>
