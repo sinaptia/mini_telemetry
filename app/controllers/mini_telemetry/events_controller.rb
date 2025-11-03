@@ -2,6 +2,8 @@ module MiniTelemetry
   class EventsController < ApplicationController
     include Sortable
 
+    helper_method :filter_param
+
     before_action :set_event, only: %i[ show ]
     before_action :set_filters, only: %i[ index ]
 
