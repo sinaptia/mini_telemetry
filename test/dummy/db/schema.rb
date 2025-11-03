@@ -35,7 +35,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
     t.float "time"
     t.string "transaction_id"
     t.datetime "updated_at", null: false
-    t.index [ "identifier_id" ], name: "index_mini_telemetry_events_on_identifier_id"
+    t.index ["identifier_id"], name: "index_mini_telemetry_events_on_identifier_id"
   end
 
   create_table "mini_telemetry_identifiers", force: :cascade do |t|
@@ -43,7 +43,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
     t.string "event_name"
     t.string "name", null: false
     t.datetime "updated_at", null: false
-    t.index [ "name" ], name: "index_mini_telemetry_identifiers_on_name", unique: true
+    t.index ["name"], name: "index_mini_telemetry_identifiers_on_name", unique: true
   end
 
   create_table "mini_telemetry_occurrences", force: :cascade do |t|
@@ -52,7 +52,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
     t.datetime "created_at", null: false
     t.integer "error_id", null: false
     t.datetime "updated_at", null: false
-    t.index [ "error_id" ], name: "index_mini_telemetry_occurrences_on_error_id"
+    t.index ["error_id"], name: "index_mini_telemetry_occurrences_on_error_id"
   end
 
   add_foreign_key "mini_telemetry_events", "mini_telemetry_identifiers", column: "identifier_id"

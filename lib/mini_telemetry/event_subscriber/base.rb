@@ -2,6 +2,11 @@ module MiniTelemetry
   module EventSubscriber
     class Base
       def call(event)
+        return if Thread.current[:skip_mini_telemetry]
+
+        Thread.current[:skip_mini_telemetry] = true
+        return unless tables_exist?
+
         Event.create(
           allocations: event.allocations,
           cpu_time: event.cpu_time,
@@ -14,9 +19,17 @@ module MiniTelemetry
           time: event.time,
           transaction_id: event.transaction_id
         )
+
+        Thread.current[:skip_mini_telemetry] = false
       end
 
       private
+
+      def tables_exist?
+        @tables_exist ||= Event.table_exists?
+      rescue ::ActiveRecord::NoDatabaseError, ::ActiveRecord::StatementInvalid
+        false
+      end
 
       def filter_payload(payload)
         payload
