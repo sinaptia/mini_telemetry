@@ -12,6 +12,7 @@ module MiniTelemetry
   module EventSubscriber
     autoload :ActionController, "mini_telemetry/event_subscriber/action_controller"
     autoload :ActiveJob, "mini_telemetry/event_subscriber/active_job"
+    autoload :ActiveRecord, "mini_telemetry/event_subscriber/active_record"
     autoload :Base, "mini_telemetry/event_subscriber/base"
   end
 
