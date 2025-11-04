@@ -1,6 +1,12 @@
 module MiniTelemetry
   module EventSubscriber
     class ActionController < Base
+      def call(event)
+        return if event.payload[:controller].match? /^MiniTelemetry/
+
+        super
+      end
+
       private
 
       def filter_payload(payload)
