@@ -1,6 +1,6 @@
 module MiniTelemetry
   class Identifier < ApplicationRecord
-    has_many :events
+    has_many :events, dependent: :destroy
 
     def error_rate(time_range)
       return 0.0 if throughput(time_range) == 0
