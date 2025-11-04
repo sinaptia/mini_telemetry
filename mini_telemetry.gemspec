@@ -18,7 +18,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "active_median"
   spec.add_dependency "importmap-rails"
-  spec.add_dependency "rails", ">= 8.1.0"
+  spec.add_dependency "rails", ">= 7.0.0"
   spec.add_dependency "stimulus-rails"
   spec.add_dependency "turbo-rails"
 end

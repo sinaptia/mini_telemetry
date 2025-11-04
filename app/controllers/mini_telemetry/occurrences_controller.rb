@@ -14,7 +14,7 @@ module MiniTelemetry
     private
 
     def set_error
-      @error = Error.find params.expect(:error_id)
+      @error = Error.find params[:error_id]
     end
 
     def filter_param
@@ -27,7 +27,7 @@ module MiniTelemetry
     end
 
     def set_occurrence
-      @occurrence = @error.occurrences.find(params.expect(:id))
+      @occurrence = @error.occurrences.find(params[:id])
     end
 
     def set_filters

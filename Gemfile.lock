@@ -4,7 +4,7 @@ PATH
     mini_telemetry (0.1.0)
       active_median
       importmap-rails
-      rails (>= 8.1.0)
+      rails (>= 7.0.0)
       stimulus-rails
       turbo-rails
 

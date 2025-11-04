@@ -31,7 +31,7 @@ module MiniTelemetry
     end
 
     def set_event
-      @event = Event.find(params.expect(:id))
+      @event = Event.find params[:id]
     end
 
     def set_filters

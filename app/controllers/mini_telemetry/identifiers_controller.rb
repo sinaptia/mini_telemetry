@@ -22,7 +22,7 @@ module MiniTelemetry
     end
 
     def set_identifier
-      @identifier = Identifier.find params.expect(:id)
+      @identifier = Identifier.find params[:id]
     end
 
     def set_filters

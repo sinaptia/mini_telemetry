@@ -27,7 +27,7 @@ module MiniTelemetry
     end
 
     def set_error
-      @error = Error.find params.expect(:id)
+      @error = Error.find params[:id]
     end
 
     def set_filters
