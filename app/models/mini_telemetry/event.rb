@@ -2,13 +2,14 @@ module MiniTelemetry
   class Event < ApplicationRecord
     belongs_to :identifier
 
-    scope :with_errors, -> {
-      case connection.adapter_name.downcase
-      when "postgresql"
-        where("payload ? :key", key: "exception")
-      when "mysql2", "sqlite"
-        where("JSON_EXTRACT(payload, '$.exception') IS NOT NULL")
-      end
-    }
+    before_validation :set_errored_from_payload
+
+    scope :with_errors, -> { where errored: true }
+
+    private
+
+    def set_errored_from_payload
+      self.errored = payload.key?("exception") if payload.present?
+    end
   end
 end

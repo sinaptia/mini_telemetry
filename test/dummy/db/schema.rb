@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_05_022709) do
+ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
   create_table "mini_telemetry_errors", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "error_class", null: false
@@ -24,18 +24,20 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_05_022709) do
   end
 
   create_table "mini_telemetry_events", force: :cascade do |t|
-    t.integer "allocations"
-    t.float "cpu_time"
+    t.integer "allocations", null: false
+    t.float "cpu_time", null: false
     t.datetime "created_at", null: false
     t.float "duration", null: false
-    t.float "end"
-    t.float "gc_time"
+    t.float "end", null: false
+    t.boolean "errored", default: false, null: false
+    t.float "gc_time", null: false
     t.integer "identifier_id", null: false
-    t.float "idle_time"
+    t.float "idle_time", null: false
     t.json "payload"
-    t.float "time"
-    t.string "transaction_id"
+    t.float "time", null: false
+    t.string "transaction_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["errored"], name: "index_mini_telemetry_events_on_errored"
     t.index ["identifier_id"], name: "index_mini_telemetry_events_on_identifier_id"
   end
 

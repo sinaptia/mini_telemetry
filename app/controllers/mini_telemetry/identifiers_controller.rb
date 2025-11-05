@@ -1,16 +1,26 @@
 module MiniTelemetry
   class IdentifiersController < ApplicationController
+    include Sortable
+
     before_action :set_filters
     before_action :set_identifier, only: %i[ show ]
 
     def index
-      @identifiers = Page.new Identifier.joins(:events).where(events: @filters).order(:name).distinct, page: params[:page].to_i
+      @identifiers = Page.new Identifier.with_metrics(@filters).order(sort_column => sort_direction), page: params[:page].to_i
     end
 
     def show
     end
 
     private
+
+    def default_sort_column
+      "name"
+    end
+
+    def sortable_columns
+      %w[ error_rate impact_score name throughput ]
+    end
 
     def filter_param
       {

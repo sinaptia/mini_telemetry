@@ -5,6 +5,7 @@ class CreateMiniTelemetryEvents < ActiveRecord::Migration[8.1]
       t.float :cpu_time, null: false
       t.float :duration, null: false
       t.float :end, null: false
+      t.boolean :errored, null: false, default: false
       t.float :gc_time, null: false
       t.references :identifier, null: false, foreign_key: { to_table: :mini_telemetry_identifiers }
       t.float :idle_time, null: false
@@ -14,5 +15,7 @@ class CreateMiniTelemetryEvents < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+
+    add_index :mini_telemetry_events, :errored
   end
 end

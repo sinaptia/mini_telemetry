@@ -2,6 +2,32 @@ module MiniTelemetry
   class Identifier < ApplicationRecord
     has_many :events, dependent: :destroy
 
+    def self.with_metrics(filters)
+      from("(#{aggregated_metrics(filters).to_sql}) AS mini_telemetry_identifiers")
+    end
+
+    def self.aggregated_metrics(filters)
+      select(
+        "#{table_name}.id",
+        "#{table_name}.name",
+        "#{table_name}.event_name",
+        "#{table_name}.created_at",
+        "#{table_name}.updated_at",
+        "COUNT(events.id) as throughput",
+        "(COUNT(events.id) * MAX(events.duration)) / 1000.0 as impact_score",
+        "(COUNT(CASE WHEN events.errored THEN 1 END) * 100.0 / NULLIF(COUNT(events.id), 0)) as error_rate"
+      )
+      .joins(:events)
+      .where(events: filters)
+      .group(
+        "#{table_name}.id",
+        "#{table_name}.name",
+        "#{table_name}.event_name",
+        "#{table_name}.created_at",
+        "#{table_name}.updated_at"
+      )
+    end
+
     def error_rate(time_range)
       return 0.0 if throughput(time_range) == 0
       events.with_errors.where(created_at: time_range).count * 100 / throughput(time_range)

@@ -16,9 +16,13 @@ module MiniTelemetry
       "desc"
     end
 
-    def sort_column
+    def sortable_columns
       klass = "MiniTelemetry::#{controller_name.singularize.classify}".constantize
-      klass.column_names.include?(params[:sort]) ? params[:sort] : default_sort_column
+      klass.column_names
+    end
+
+    def sort_column
+      sortable_columns.include?(params[:sort]) ? params[:sort] : default_sort_column
     end
 
     def sort_direction

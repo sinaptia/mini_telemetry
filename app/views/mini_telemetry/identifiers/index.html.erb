@@ -6,13 +6,13 @@
   <table class="table is-hoverable is-fullwidth">
     <thead>
       <tr>
-        <th>Event</th>
+        <th><%= sort_link :name, "Event" %></th>
         <th>Duration (P50)</th>
         <th>Duration (P95)</th>
         <th>Duration (P99)</th>
-        <th>Throughput</th>
-        <th>Impact score</th>
-        <th>Error rate</th>
+        <th><%= sort_link :throughput, "Throughput" %></th>
+        <th><%= sort_link :impact_score, "Impact score" %></th>
+        <th><%= sort_link :error_rate, "Error rate" %></th>
       </tr>
     </thead>
     <tbody>
