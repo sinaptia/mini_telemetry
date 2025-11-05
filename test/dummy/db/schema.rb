@@ -10,23 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_05_022709) do
   create_table "mini_telemetry_errors", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "error_class"
+    t.string "error_class", null: false
     t.string "fingerprint", null: false
-    t.string "message"
+    t.string "message", null: false
     t.datetime "resolved_at"
-    t.string "severity"
-    t.string "source"
+    t.string "severity", null: false
+    t.string "source", null: false
     t.datetime "updated_at", null: false
+    t.index ["fingerprint"], name: "index_mini_telemetry_errors_on_fingerprint", unique: true
   end
 
   create_table "mini_telemetry_events", force: :cascade do |t|
     t.integer "allocations"
     t.float "cpu_time"
     t.datetime "created_at", null: false
-    t.float "duration"
+    t.float "duration", null: false
     t.float "end"
     t.float "gc_time"
     t.integer "identifier_id", null: false
@@ -35,24 +36,24 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
     t.float "time"
     t.string "transaction_id"
     t.datetime "updated_at", null: false
-    t.index [ "identifier_id" ], name: "index_mini_telemetry_events_on_identifier_id"
+    t.index ["identifier_id"], name: "index_mini_telemetry_events_on_identifier_id"
   end
 
   create_table "mini_telemetry_identifiers", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "event_name"
+    t.string "event_name", null: false
     t.string "name", null: false
     t.datetime "updated_at", null: false
-    t.index [ "name" ], name: "index_mini_telemetry_identifiers_on_name", unique: true
+    t.index ["name"], name: "index_mini_telemetry_identifiers_on_name", unique: true
   end
 
   create_table "mini_telemetry_occurrences", force: :cascade do |t|
-    t.text "backtrace"
+    t.text "backtrace", null: false
     t.json "context"
     t.datetime "created_at", null: false
     t.integer "error_id", null: false
     t.datetime "updated_at", null: false
-    t.index [ "error_id" ], name: "index_mini_telemetry_occurrences_on_error_id"
+    t.index ["error_id"], name: "index_mini_telemetry_occurrences_on_error_id"
   end
 
   add_foreign_key "mini_telemetry_events", "mini_telemetry_identifiers", column: "identifier_id"

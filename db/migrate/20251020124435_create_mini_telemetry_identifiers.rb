@@ -2,7 +2,7 @@ class CreateMiniTelemetryIdentifiers < ActiveRecord::Migration[8.1]
   def change
     create_table :mini_telemetry_identifiers do |t|
       t.string :name, null: false
-      t.string :event_name
+      t.string :event_name, null: false
 
       t.timestamps
     end

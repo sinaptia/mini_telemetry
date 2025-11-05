@@ -1,16 +1,16 @@
 class CreateMiniTelemetryEvents < ActiveRecord::Migration[8.1]
   def change
     create_table :mini_telemetry_events do |t|
-      t.integer :allocations
-      t.float :cpu_time
-      t.float :duration
-      t.float :end
-      t.float :gc_time
+      t.integer :allocations, null: false
+      t.float :cpu_time, null: false
+      t.float :duration, null: false
+      t.float :end, null: false
+      t.float :gc_time, null: false
       t.references :identifier, null: false, foreign_key: { to_table: :mini_telemetry_identifiers }
-      t.float :idle_time
+      t.float :idle_time, null: false
       t.json :payload
-      t.float :time
-      t.string :transaction_id
+      t.float :time, null: false
+      t.string :transaction_id, null: false
 
       t.timestamps
     end
