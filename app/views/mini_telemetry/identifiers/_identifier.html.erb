@@ -1,6 +1,7 @@
 <tr>
   <td>
     <%= link_to identifier.name, identifier_path(identifier, **filter_param) %>
+    <%= turbo_frame_tag :metric, src: identifier_metric_path(identifier, :slow?, **filter_param) %>
     <div class="has-text-grey"><%= identifier.event_name %></div>
   </td>
   <td>

@@ -47,6 +47,12 @@ module MiniTelemetry
       define_method(:"p#{n}_duration") { |time_range| events.where(created_at: time_range).percentile(:duration, n / 100.0) || 0.0 }
     end
 
+    def slow?(time_range)
+      return if MiniTelemetry.slow_thresholds[event_name].blank?
+
+      p95_duration(time_range) > MiniTelemetry.slow_thresholds[event_name]
+    end
+
     def throughput(time_range) = events.where(created_at: time_range).count
   end
 end

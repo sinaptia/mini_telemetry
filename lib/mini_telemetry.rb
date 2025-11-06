@@ -17,4 +17,9 @@ module MiniTelemetry
   end
 
   mattr_accessor :importmap, default: Importmap::Map.new
+
+  mattr_accessor :slow_thresholds, default: {
+    "process_action.action_controller" => 500.0,
+    "sql.active_record" => 100.0
+  }
 end

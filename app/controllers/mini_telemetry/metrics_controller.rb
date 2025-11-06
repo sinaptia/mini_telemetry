@@ -23,7 +23,7 @@ module MiniTelemetry
     def set_metric
       @metric = params[:id]
 
-      raise "Invalid metric" unless %w[ p50_duration p95_duration p99_duration throughput impact_score error_rate ].include? @metric
+      raise "Invalid metric" unless %w[ p50_duration p95_duration p99_duration slow? throughput impact_score error_rate ].include? @metric
     end
   end
 end

@@ -14,6 +14,12 @@ module MiniTelemetry
     alias_method :p95_duration, :p50_duration
     alias_method :p99_duration, :p50_duration
 
+    def slow?(value)
+      if value
+        content_tag(:span, class: "tag is-danger") { "Slow" }
+      end
+    end
+
     def sort_link(column, title)
       direction = (column.to_s == sort_column && sort_direction == "asc") ? "desc" : "asc"
 
