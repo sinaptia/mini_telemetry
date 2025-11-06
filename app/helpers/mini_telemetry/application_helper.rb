@@ -1,5 +1,19 @@
 module MiniTelemetry
   module ApplicationHelper
+    def error_rate(value)
+      number_to_percentage value
+    end
+
+    def impact_score(value)
+      value.round 2
+    end
+
+    def p50_duration(value)
+      number_to_human value, units: { unit: "ms" }
+    end
+    alias_method :p95_duration, :p50_duration
+    alias_method :p99_duration, :p50_duration
+
     def sort_link(column, title)
       direction = (column.to_s == sort_column && sort_direction == "asc") ? "desc" : "asc"
 
@@ -10,6 +24,10 @@ module MiniTelemetry
           concat image_tag("chevron-#{(sort_direction == "asc") ? "up" : "down"}.svg", style: "width: 20px;")
         end
       end
+    end
+
+    def throughput(value)
+      value
     end
   end
 end

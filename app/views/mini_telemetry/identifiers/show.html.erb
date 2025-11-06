@@ -13,27 +13,27 @@
     </tr>
     <tr>
       <th>Duration (P50)</th>
-      <td><%= number_to_human @identifier.p50_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= p50_duration @identifier.p50_duration(@filters[:created_at]) %></td>
     </tr>
     <tr>
       <th>Duration (P95)</th>
-      <td><%= number_to_human @identifier.p95_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= p95_duration @identifier.p95_duration(@filters[:created_at]) %></td>
     </tr>
     <tr>
       <th>Duration (P99)</th>
-      <td><%= number_to_human @identifier.p99_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= p99_duration @identifier.p99_duration(@filters[:created_at]) %></td>
     </tr>
     <tr>
       <th>Throughput</th>
-      <td><%= @identifier.throughput(@filters[:created_at]) %></td>
+      <td><%= throughput @identifier.throughput(@filters[:created_at]) %></td>
     </tr>
     <tr>
       <th>Impact score</th>
-      <td><%= @identifier.impact_score(@filters[:created_at]).round 2 %></td>
+      <td><%= impact_score @identifier.impact_score(@filters[:created_at]) %></td>
     </tr>
     <tr>
       <th>Error rate</th>
-      <td><%= number_to_percentage @identifier.error_rate(@filters[:created_at]) %></td>
+      <td><%= error_rate @identifier.error_rate(@filters[:created_at]) %></td>
     </tr>
   </tbody>
 </table>
