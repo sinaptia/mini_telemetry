@@ -3,37 +3,27 @@ module MiniTelemetry
     has_many :events, dependent: :destroy
 
     def self.with_metrics(filters)
-      from("(#{aggregated_metrics(filters).to_sql}) AS mini_telemetry_identifiers")
-    end
+      aggregated = select(
+        "#{table_name}.*",
+        "COUNT(mini_telemetry_events.id) AS throughput",
+        "(COUNT(mini_telemetry_events.id) * MAX(mini_telemetry_events.duration)) / 1000.0 AS impact_score",
+        "(COUNT(CASE WHEN mini_telemetry_events.errored THEN 1 END) * 100.0 / NULLIF(COUNT(mini_telemetry_events.id), 0)) AS error_rate"
+      )
+        .joins(:events)
+        .where(mini_telemetry_events: filters)
+        .group("#{table_name}.id")
 
-    def self.aggregated_metrics(filters)
-      select(
-        "#{table_name}.id",
-        "#{table_name}.name",
-        "#{table_name}.event_name",
-        "#{table_name}.created_at",
-        "#{table_name}.updated_at",
-        "COUNT(events.id) as throughput",
-        "(COUNT(events.id) * MAX(events.duration)) / 1000.0 as impact_score",
-        "(COUNT(CASE WHEN events.errored THEN 1 END) * 100.0 / NULLIF(COUNT(events.id), 0)) as error_rate"
-      )
-      .joins(:events)
-      .where(events: filters)
-      .group(
-        "#{table_name}.id",
-        "#{table_name}.name",
-        "#{table_name}.event_name",
-        "#{table_name}.created_at",
-        "#{table_name}.updated_at"
-      )
+      from("(#{aggregated.to_sql}) AS #{table_name}")
     end
 
     def error_rate(time_range)
-      return 0.0 if throughput(time_range) == 0
-      events.with_errors.where(created_at: time_range).count * 100 / throughput(time_range)
+      throughput = throughput time_range
+      return 0.0 if throughput.zero?
+
+      (events.with_errors.where(created_at: time_range).count * 100.0 / throughput).round(2)
     end
 
-    def impact_score(time_range) = (throughput(time_range) * p100_duration(time_range)) / 1000
+    def impact_score(time_range) = (throughput(time_range) * p100_duration(time_range)) / 1000.0
 
     # p50_duration
     # p95_duration

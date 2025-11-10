@@ -17,5 +17,7 @@ class CreateMiniTelemetryEvents < ActiveRecord::Migration[8.1]
     end
 
     add_index :mini_telemetry_events, :errored
+    add_index :mini_telemetry_events, [ :identifier_id, :created_at ]
+    add_index :mini_telemetry_events, [ :identifier_id, :duration ]
   end
 end
