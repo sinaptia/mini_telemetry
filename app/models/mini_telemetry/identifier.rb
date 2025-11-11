@@ -16,23 +16,37 @@ module MiniTelemetry
       from("(#{aggregated.to_sql}) AS #{table_name}")
     end
 
-    def error_rate(time_range)
-      throughput = throughput time_range
-      return 0.0 if throughput.zero?
+    def metrics(time_range)
+      relation = events.where created_at: time_range
 
-      (events.with_errors.where(created_at: time_range).count * 100.0 / throughput).round(2)
+      throughput = relation.count
+
+      if throughput.zero?
+        return {
+          error_rate: 0.0,
+          impact_score: 0.0,
+          p50_duration: 0.0,
+          p95_duration: 0.0,
+          p99_duration: 0.0,
+          p100_duration: 0.0,
+          throughput: 0
+        }
+      end
+
+      p50_duration, p95_duration, p99_duration, p100_duration = relation.percentiles(:duration, 0.5, 0.95, 0.99, 1)
+
+      error_rate = relation.with_errors.count * 100.0 / throughput
+      impact_score = throughput * p100_duration / 1000.0
+
+      {
+        error_rate:,
+        impact_score:,
+        p50_duration:,
+        p95_duration:,
+        p99_duration:,
+        p100_duration:,
+        throughput:
+      }
     end
-
-    def impact_score(time_range) = (throughput(time_range) * p100_duration(time_range)) / 1000.0
-
-    # p50_duration
-    # p95_duration
-    # p99_duration
-    # p100_duration
-    [ 50, 95, 99, 100 ].each do |n|
-      define_method(:"p#{n}_duration") { |time_range| events.where(created_at: time_range).percentile(:duration, n / 100.0) }
-    end
-
-    def throughput(time_range) = events.where(created_at: time_range).count
   end
 end

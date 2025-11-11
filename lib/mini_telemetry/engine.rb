@@ -3,13 +3,17 @@ module MiniTelemetry
     isolate_namespace MiniTelemetry
 
     initializer "mini_telemetry.error_subscribe" do
-      Rails.error.subscribe ErrorSubscriber.new
+      if MiniTelemetry.enabled?
+        Rails.error.subscribe ErrorSubscriber.new
+      end
     end
 
     initializer "mini_telemetry.event_subscribe" do
-      ActiveSupport::Notifications.subscribe "process_action.action_controller", EventSubscriber::ActionController.new
-      ActiveSupport::Notifications.subscribe "perform.active_job", EventSubscriber::ActiveJob.new
-      ActiveSupport::Notifications.subscribe "sql.active_record", EventSubscriber::ActiveRecord.new
+      if MiniTelemetry.enabled?
+        ActiveSupport::Notifications.subscribe "process_action.action_controller", EventSubscriber::ActionController.new
+        ActiveSupport::Notifications.subscribe "perform.active_job", EventSubscriber::ActiveJob.new
+        ActiveSupport::Notifications.subscribe "sql.active_record", EventSubscriber::ActiveRecord.new
+      end
     end
 
     initializer "mini_telemetry.assets" do |app|
