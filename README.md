@@ -45,7 +45,7 @@ For example, if you're using devise, you can do this:
 ```ruby
 # config/routes.rb
 authenticate :user do
-  mount MiniTelemetry::Engine, at: "/evals"
+  mount MiniTelemetry::Engine, at: "/telemetry"
 end
 ```
 
@@ -56,7 +56,7 @@ However, if you're using Rails' default authentication generator, or an authenti
 ```ruby
 # config/routes.rb
 constraints ->(request) { Constraints::Auth.authenticated?(request) } do
-  mount MiniTelemetry::Engine, at: "/evals"
+  mount MiniTelemetry::Engine, at: "/telemetry"
 end
 
 # lib/constraints/auth.rb
