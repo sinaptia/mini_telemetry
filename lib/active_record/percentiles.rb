@@ -14,7 +14,7 @@ module ActiveRecord
       when /sqlite/
         calculate_percentile_sqlite(column, *percentiles)
       else
-        raise NotImplementedError, "Percentile calculations not supported for #{adapter_name}"
+        raise NotImplementedError, "Percentile calculations not supported for #{connection.adapter_name}"
       end
 
       percentiles.one? ? result.first : result
