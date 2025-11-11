@@ -37,6 +37,9 @@ module MiniTelemetry
 
       error_rate = relation.with_errors.count * 100.0 / throughput
       impact_score = throughput * p100_duration / 1000.0
+      slow = if MiniTelemetry.slow_thresholds[event_name]
+        p95_duration > MiniTelemetry.slow_thresholds[event_name]
+      end
 
       {
         error_rate:,
@@ -45,6 +48,7 @@ module MiniTelemetry
         p95_duration:,
         p99_duration:,
         p100_duration:,
+        slow:,
         throughput:
       }
     end

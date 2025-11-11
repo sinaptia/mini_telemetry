@@ -8,6 +8,9 @@
       <th>Name</th>
       <td>
         <%= @identifier.name %>
+        <% if @metrics[:slow] %>
+          <span class="tag is-danger">Slow</span>
+        <% end %>
         <div class="has-text-grey"><%= @identifier.event_name %></div>
       </td>
     </tr>

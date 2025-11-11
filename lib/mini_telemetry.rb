@@ -18,6 +18,11 @@ module MiniTelemetry
 
   mattr_accessor :importmap, default: Importmap::Map.new
 
+  mattr_accessor :slow_thresholds, default: {
+    "process_action.action_controller" => 500.0,
+    "sql.active_record" => 100.0
+  }
+
   def self.enabled?
     !defined?(Rails::Console) && (!defined?(Rails::Command) || defined?(Rails::Server))
   end

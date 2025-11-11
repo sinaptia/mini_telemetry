@@ -2,6 +2,9 @@
 <tr>
   <td>
     <%= link_to identifier.name, identifier_path(identifier, **filter_param) %>
+    <% if metrics[:slow] %>
+      <span class="tag is-danger">Slow</span>
+    <% end %>
     <div class="has-text-grey"><%= identifier.event_name %></div>
   </td>
   <td><%= number_to_human metrics[:p50_duration], units: { unit: "ms" } %></td>
