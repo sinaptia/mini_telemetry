@@ -1,6 +1,9 @@
 <tr>
   <td>
     <%= link_to event.identifier.name, event, data: { turbo: false } %>
+    <% if event.slow? %>
+      <span class="tag is-danger">Slow</span>
+    <% end %>
     <div class="has-text-grey"><%= event.identifier.event_name %></div>
   </td>
   <td><%= event.transaction_id %></td>

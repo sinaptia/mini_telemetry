@@ -6,6 +6,12 @@ module MiniTelemetry
 
     scope :with_errors, -> { where errored: true }
 
+    def slow?
+      return if MiniTelemetry.slow_thresholds[identifier.event_name].blank?
+
+      duration > MiniTelemetry.slow_thresholds[identifier.event_name]
+    end
+
     private
 
     def set_errored_from_payload

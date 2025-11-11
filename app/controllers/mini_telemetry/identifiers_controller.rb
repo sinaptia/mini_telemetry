@@ -10,6 +10,7 @@ module MiniTelemetry
     end
 
     def show
+      @metrics = @identifier.metrics @filters[:created_at]
     end
 
     private

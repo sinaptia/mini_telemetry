@@ -1,8 +1,8 @@
-require "active_median"
 require "importmap-rails"
 require "stimulus-rails"
 require "turbo-rails"
 
+require "active_record/percentiles"
 require "mini_telemetry/engine"
 require "mini_telemetry/version"
 
@@ -17,4 +17,13 @@ module MiniTelemetry
   end
 
   mattr_accessor :importmap, default: Importmap::Map.new
+
+  mattr_accessor :slow_thresholds, default: {
+    "process_action.action_controller" => 500.0,
+    "sql.active_record" => 100.0
+  }
+
+  def self.enabled?
+    !defined?(Rails::Console) && (!defined?(Rails::Command) || defined?(Rails::Server))
+  end
 end

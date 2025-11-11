@@ -1,12 +1,16 @@
+<% metrics = identifier.metrics @filters[:created_at] %>
 <tr>
   <td>
     <%= link_to identifier.name, identifier_path(identifier, **filter_param) %>
+    <% if metrics[:slow] %>
+      <span class="tag is-danger">Slow</span>
+    <% end %>
     <div class="has-text-grey"><%= identifier.event_name %></div>
   </td>
-  <td><%= number_to_human identifier.p50_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
-  <td><%= number_to_human identifier.p95_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
-  <td><%= number_to_human identifier.p99_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
-  <td><%= identifier.throughput(@filters[:created_at]) %></td>
-  <td><%= identifier.impact_score(@filters[:created_at]).round 2 %></td>
-  <td><%= number_to_percentage identifier.error_rate(@filters[:created_at]) %></td>
+  <td><%= number_to_human metrics[:p50_duration], units: { unit: "ms" } %></td>
+  <td><%= number_to_human metrics[:p95_duration], units: { unit: "ms" } %></td>
+  <td><%= number_to_human metrics[:p99_duration], units: { unit: "ms" } %></td>
+  <td><%= metrics[:throughput] %></td>
+  <td><%= metrics[:impact_score].round 2 %></td>
+  <td><%= number_to_percentage metrics[:error_rate] %></td>
 </tr>

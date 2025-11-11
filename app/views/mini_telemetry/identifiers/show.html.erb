@@ -8,32 +8,35 @@
       <th>Name</th>
       <td>
         <%= @identifier.name %>
+        <% if @metrics[:slow] %>
+          <span class="tag is-danger">Slow</span>
+        <% end %>
         <div class="has-text-grey"><%= @identifier.event_name %></div>
       </td>
     </tr>
     <tr>
       <th>Duration (P50)</th>
-      <td><%= number_to_human @identifier.p50_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= number_to_human @metrics[:p50_duration], units: { unit: "ms" } %></td>
     </tr>
     <tr>
       <th>Duration (P95)</th>
-      <td><%= number_to_human @identifier.p95_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= number_to_human @metrics[:p95_duration], units: { unit: "ms" } %></td>
     </tr>
     <tr>
       <th>Duration (P99)</th>
-      <td><%= number_to_human @identifier.p99_duration(@filters[:created_at]), units: { unit: "ms" } %></td>
+      <td><%= number_to_human @metrics[:p99_duration], units: { unit: "ms" } %></td>
     </tr>
     <tr>
       <th>Throughput</th>
-      <td><%= @identifier.throughput(@filters[:created_at]) %></td>
+      <td><%= @metrics[:throughput] %></td>
     </tr>
     <tr>
       <th>Impact score</th>
-      <td><%= @identifier.impact_score(@filters[:created_at]).round 2 %></td>
+      <td><%= @metrics[:impact_score].round 2 %></td>
     </tr>
     <tr>
       <th>Error rate</th>
-      <td><%= number_to_percentage @identifier.error_rate(@filters[:created_at]) %></td>
+      <td><%= number_to_percentage @metrics[:error_rate] %></td>
     </tr>
   </tbody>
 </table>
