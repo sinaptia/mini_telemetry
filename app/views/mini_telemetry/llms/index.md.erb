@@ -1,0 +1,144 @@
+# MiniTelemetry API Reference
+
+Analyze application performance, identify bottlenecks, debug errors, and generate insights through MiniTelemetry's JSON API.
+
+MiniTelemetry tracks performance metrics (latency, throughput, error rates), errors (exceptions with stack traces), and raw events (instrumented telemetry data).
+
+## Authentication
+
+Check `config/routes.rb` to see how MiniTelemetry is mounted and what authentication is configured (route constraints, HTTP Basic Auth middleware, etc.).
+
+Cookie-based auth won't work for programmatic access. Use HTTP Basic Auth (`curl -u user:pass`) or implement bearer token authentication.
+
+## API Endpoints
+
+All endpoints support JSON via `.json` suffix or `Accept: application/json` header.
+
+### Performance Metrics (`/performance`)
+
+**List:** `GET <%= identifiers_url(format: :json) %>`
+**Show:** `GET <%= identifier_url(':id', format: :json) %>`
+
+Returns throughput, error rates, latency percentiles (p50/p95/p99), and impact scores for each instrumented operation.
+
+**Key fields:**
+- `impact_score`: Throughput × duration (prioritize optimization here)
+- `error_rate`: 0.0-1.0 fraction of failed requests
+- `p95_duration`, `p99_duration`: Tail latency in milliseconds
+
+**What's considered slow:**
+An identifier is considered slow when its **p95_duration** exceeds these thresholds:
+<% MiniTelemetry.slow_thresholds.each do |event_name, threshold| %>
+- `<%= event_name %>`: **<%= threshold %>ms**
+<% end %>
+
+When p95 exceeds the threshold, at least 5% of requests are slower than acceptable, indicating a performance issue.
+
+**Sortable by:** `name`, `throughput`, `error_rate`, `impact_score`
+
+**Example:**
+```bash
+curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc', filter: {created_at_start: '2025-11-10T00:00:00Z'}) %>
+```
+
+### Errors (`/errors`)
+
+**List:** `GET <%= errors_url(format: :json) %>` (unresolved by default)
+**Show:** `GET <%= error_url(':id', format: :json) %>`
+**Resolve:** `PUT <%= resolve_error_url(':id', format: :json) %>`
+**Occurrences:** `GET <%= error_occurrences_url(':error_id', format: :json) %>`
+
+Returns exception details, stack traces, occurrence counts, and context.
+
+**Key fields:**
+- `backtrace`: Array of file:line locations
+- `occurrence_count`: Total times this error occurred
+- `first_seen_at` / `last_seen_at`: Timespan of error activity
+- `context`: Hash of contextual data from each occurrence
+
+**Example:**
+```bash
+curl <%= errors_url(format: :json, filter: {created_at_start: '2025-11-01T00:00:00Z'}) %>
+```
+
+### Events (`/events`)
+
+**List:** `GET <%= events_url(format: :json) %>`
+**Show:** `GET <%= event_url(':id', format: :json) %>`
+
+Raw telemetry events with durations and payloads.
+
+**Sortable by:** `created_at`, `duration`
+**Filterable by:** `identifier_id`, `created_at` range
+
+**Example:**
+```bash
+curl <%= events_url(format: :json, filter: {identifier_id: 1}, sort: 'duration', direction: 'desc') %>
+```
+
+## Query Parameters
+
+**All parameters are combinable.** Mix filters, sorting, and pagination in a single request.
+
+- `page`: Pagination (default: 1, 10 items per page)
+- `sort`: Column name (varies by endpoint)
+- `direction`: `asc` or `desc` (default: `desc`)
+- `filter[created_at_start]`: ISO 8601 timestamp
+- `filter[created_at_end]`: ISO 8601 timestamp
+- `filter[identifier_id]`: Filter events by identifier (events only)
+
+**Example combining multiple parameters:**
+```bash
+curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc', filter: {created_at_start: '2025-11-10T00:00:00Z'}, page: 1) %>
+```
+
+## Response Structure
+
+**List endpoints:**
+```json
+{
+  "resources": [...],
+  "pagination": {"current_page": 1, "total_pages": N, "total_count": M, "per_page": 10}
+}
+```
+
+**Single resource endpoints:**
+```json
+{"resource": {...}}
+```
+
+## Analysis Workflows
+
+### Identify Performance Bottlenecks
+
+1. Fetch performance data: `GET /performance.json?sort=impact_score&direction=desc`
+2. Focus on high `impact_score` (throughput × latency)
+3. Check `p95_duration` and `p99_duration` for tail latency
+4. Inspect slow events: `GET /events.json?filter[identifier_id]=:id&sort=duration&direction=desc`
+5. Suggest: database optimization, caching, pagination
+
+### Debug Recurring Errors
+
+1. Fetch unresolved errors: `GET /errors.json`
+2. Sort by `occurrence_count` to prioritize
+3. Check `backtrace` for file:line locations
+4. Get occurrences: `GET /errors/:id/occurrences.json`
+5. Look for patterns in `context` (user_id, request_path, etc.)
+6. Suggest specific fixes based on stack trace and context
+7. Resolve when fixed: `PUT /errors/:id/resolve.json`
+
+### Daily Health Report
+
+1. Fetch yesterday's data with `filter[created_at_start]` and `filter[created_at_end]`
+2. Compare with prior period (day/week/month)
+3. Calculate percentage changes in throughput, latency, error rates
+4. Identify new vs. recurring errors
+5. Generate summary: traffic trends, latency changes, critical issues
+
+### Capacity Planning
+
+1. Fetch weekly/monthly performance data
+2. Calculate throughput trends and growth rates
+3. Track P95/P99 latency degradation over time
+4. Identify peak load periods
+5. Project scaling needs before reaching capacity limits

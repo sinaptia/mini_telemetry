@@ -1,14 +1,30 @@
 module MiniTelemetry
   class OccurrencesController < ApplicationController
+    include JsonPagination
+
     before_action :set_error
     before_action :set_filters
     before_action :set_occurrence, only: %i[ show ]
 
     def index
       @occurrences = Page.new @error.occurrences.where(**@filters).order(created_at: :desc), page: params[:page].to_i
+
+      respond_to do |format|
+        format.html
+        format.json do
+          render json: {
+            occurrences: @occurrences.records,
+            pagination: json_pagination(@occurrences)
+          }
+        end
+      end
     end
 
     def show
+      respond_to do |format|
+        format.html
+        format.json { render json: { occurrence: @occurrence } }
+      end
     end
 
     private
