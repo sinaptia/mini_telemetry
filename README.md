@@ -79,6 +79,7 @@ MiniTelemetry::Engine.middleware.use(Rack::Auth::Basic) do |username, password|
 end
 ```
 
+<<<<<<< HEAD
 ## Slow events detection
 
 MiniTelemetry automatically identifies slow events in your application by comparing event durations against configurable thresholds. This helps you quickly identify performance bottlenecks.
@@ -117,6 +118,45 @@ MiniTelemetry.slow_thresholds = {
 ```
 
 You can add thresholds for any event type that MiniTelemetry tracks. Events without a defined threshold won't be marked as slow.
+=======
+## LLM-Friendly JSON Responses
+
+MiniTelemetry provides a dedicated API documentation endpoint designed for LLMs and automated systems to understand and interact with your telemetry data. This enables LLM-driven analysis for identifying performance bottlenecks, suggesting fixes for recurring errors, and generating actionable insights.
+
+### LLM API Documentation
+
+Visit `/telemetry/llms` to access comprehensive API documentation in markdown format, including:
+
+- Complete API endpoint reference with request/response examples
+- Authentication guidance for programmatic access
+- Step-by-step analysis workflows for common tasks
+- Response format schemas and best practices
+
+```bash
+# Access the LLM guide
+curl -u username:password http://localhost:3000/telemetry/llms
+```
+
+This endpoint returns machine-readable markdown that LLMs can use to understand how to query your telemetry data, interpret results, and perform automated analysis.
+
+### Accessing JSON Data
+
+All MiniTelemetry endpoints support JSON responses. Append `.json` to any URL or set the `Accept: application/json` header:
+
+```bash
+curl http://localhost:3000/telemetry/performance.json
+curl http://localhost:3000/telemetry/errors.json
+```
+
+All routes follow standard Rails conventions. Use `bin/rails routes` to see available endpoints. Each endpoint returns structured JSON with the resource data and pagination metadata.
+
+### Authentication considerations
+
+If you've configured authentication as described in the previous section, keep in mind that cookie-based approaches (like route constraints) won't work for programmatic access. For LLM integration:
+
+- **HTTP Basic Auth** works out of the box with `curl -u username:password`
+- **Token-based auth** requires implementing a custom concern that authenticates JSON requests via bearer tokens while preserving cookie-based auth for the web UI
+>>>>>>> 135a51b (Add API endpoints + LLM-friendliness)
 
 ## Contributing
 

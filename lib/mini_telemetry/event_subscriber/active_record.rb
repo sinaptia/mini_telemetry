@@ -13,7 +13,8 @@ module MiniTelemetry
 
       SKIPPED_SQL_PATTERNS = [
         /^(BEGIN|COMMIT|ROLLBACK|SAVEPOINT)/i,
-        /\bmini_telemetry_\w+/i
+        /\bmini_telemetry_\w+/i,
+        /\bsessions\b/i
       ].freeze
 
       SKIPPED_NAME_PATTERNS = [

@@ -8,6 +8,7 @@ MiniTelemetry::Engine.routes.draw do
   end
   resources :events, only: %i[index show]
   resources :identifiers, path: :performance, only: %i[index show]
+  resources :llms, only: %i[index]
 
   root "events#index"
 end
