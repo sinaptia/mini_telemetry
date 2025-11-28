@@ -1,6 +1,12 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  backtrace: |
+    app/controllers/posts_controller.rb:45:in `show'
+    actionpack (8.1.1) lib/action_controller/metal/basic_implicit_render.rb:8:in `send_action'
+    actionpack (8.1.1) lib/action_controller/metal/implicit_render.rb:35:in `send_action'
+    actionpack (8.1.1) lib/abstract_controller/base.rb:224:in `process_action'
+    actionpack (8.1.1) lib/action_controller/metal/rendering.rb:53:in `process_action'
   error_class: ActiveRecord::RecordNotFound
   fingerprint: 3a7f8c2e9b1d4f6a5c8e7b9d2f4a6c8e
   message: "Couldn't find Post with 'id'=999"
@@ -8,6 +14,12 @@ one:
   source: app/controllers/posts_controller.rb:45
 
 two:
+  backtrace: |
+    app/mailers/user_mailer.rb:12:in `welcome_email'
+    activejob (8.1.1) lib/active_job/execution.rb:51:in `block in perform_now'
+    activejob (8.1.1) lib/active_job/callbacks.rb:131:in `run_callbacks'
+    activejob (8.1.1) lib/active_job/execution.rb:49:in `perform_now'
+    activejob (8.1.1) lib/active_job/base.rb:692:in `block in execute'
   error_class: NoMethodError
   fingerprint: 9d4c7a2f1e8b5d3c6a9e7f2b4d6c8a1e
   message: "undefined method `email' for nil:NilClass"

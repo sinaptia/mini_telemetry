@@ -12,6 +12,7 @@ module MiniTelemetry
       err = Error.find_or_initialize_by(fingerprint:)
 
       err.update(
+        backtrace: error.backtrace.join("\n"),
         error_class: error.class.name,
         message: error.message,
         resolved_at: nil,
@@ -26,7 +27,7 @@ module MiniTelemetry
         }
       end
 
-      err.occurrences.create backtrace: error.backtrace.join("\n"), context:
+      err.occurrences.create context:
     end
   end
 end

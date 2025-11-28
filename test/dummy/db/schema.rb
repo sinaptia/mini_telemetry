@@ -12,6 +12,7 @@
 
 ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
   create_table "mini_telemetry_errors", force: :cascade do |t|
+    t.text "backtrace", null: false
     t.datetime "created_at", null: false
     t.string "error_class", null: false
     t.string "fingerprint", null: false
@@ -38,6 +39,8 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
     t.string "transaction_id", null: false
     t.datetime "updated_at", null: false
     t.index ["errored"], name: "index_mini_telemetry_events_on_errored"
+    t.index ["identifier_id", "created_at"], name: "index_mini_telemetry_events_on_identifier_id_and_created_at"
+    t.index ["identifier_id", "duration"], name: "index_mini_telemetry_events_on_identifier_id_and_duration"
     t.index ["identifier_id"], name: "index_mini_telemetry_events_on_identifier_id"
   end
 
@@ -50,7 +53,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_29_152453) do
   end
 
   create_table "mini_telemetry_occurrences", force: :cascade do |t|
-    t.text "backtrace", null: false
     t.json "context"
     t.datetime "created_at", null: false
     t.integer "error_id", null: false
