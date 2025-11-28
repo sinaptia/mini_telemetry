@@ -4,6 +4,15 @@ Analyze application performance, identify bottlenecks, debug errors, and generat
 
 MiniTelemetry tracks performance metrics (latency, throughput, error rates), errors (exceptions with stack traces), and raw events (instrumented telemetry data).
 
+## Important Notes
+
+**Always read ALL pages of paginated results.** List endpoints return 10 items per page. If you only fetch page 1, you'll miss critical data:
+- The highest-impact performance bottlenecks might be on page 2+
+- Most frequent errors could be outside the first page
+- Trend analysis based on partial data will be misleading
+
+Use the `pagination.total_pages` field to iterate through all results before drawing conclusions.
+
 ## Authentication
 
 Check `config/routes.rb` to see how MiniTelemetry is mounted and what authentication is configured (route constraints, HTTP Basic Auth middleware, etc.).
@@ -50,11 +59,23 @@ curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc',
 
 Returns exception details, stack traces, occurrence counts, and context.
 
+**Error Resolution:**
+
+An error is **unresolved** when its `resolved_at` field is `null`, indicating it needs attention. The `/errors.json` endpoint returns only unresolved errors by default - these are active issues that haven't been marked as fixed.
+
+When you resolve an error via `PUT /errors/:id/resolve`, MiniTelemetry sets `resolved_at` to the current timestamp and the error is removed from the default list. This workflow keeps the errors list focused on actionable issues.
+
+To mark an error as resolved after fixing the underlying code issue:
+```bash
+curl -X PUT <%= resolve_error_url(':id', format: :json) %>
+```
+
 **Key fields:**
 - `backtrace`: Array of file:line locations
 - `occurrence_count`: Total times this error occurred
 - `first_seen_at` / `last_seen_at`: Timespan of error activity
 - `context`: Hash of contextual data from each occurrence
+- `resolved_at`: Timestamp when error was marked resolved (null for unresolved errors)
 
 **Example:**
 ```bash
@@ -107,33 +128,63 @@ curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc',
 {"resource": {...}}
 ```
 
+## Pagination & Data Completeness
+
+**Critical:** All list endpoints return 10 items per page. You MUST iterate through all pages for accurate analysis.
+
+**Events caveat:** The `/events` endpoint can have **huge volumes** (thousands or millions of records). Fetching all pages wastes resources (LLM tokens, time, API load). Instead:
+- Use **specific filters** first: `filter[identifier_id]`, `filter[created_at_start]`, `filter[created_at_end]`
+- Only iterate through a reasonable number of pages (e.g., top 50-100 events)
+- For performance analysis, use `/performance` endpoint instead - it provides aggregated metrics
+
+**How to fetch all pages (for performance/errors):**
+
+```bash
+# 1. Fetch first page
+curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc') %>
+
+# 2. Check pagination.total_pages in response
+# 3. Loop through remaining pages:
+for page in {2..N}; do
+  curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc') %>\&page=$page
+done
+```
+
+**When partial data misleads:**
+- Analyzing only the first 10 performance metrics might miss the actual bottleneck
+- Looking at first 10 errors won't reveal the most frequent issues
+- Time-based analysis needs complete datasets for accurate trends
+
 ## Analysis Workflows
 
 ### Identify Performance Bottlenecks
 
 1. Fetch performance data: `GET /performance.json?sort=impact_score&direction=desc`
-2. Focus on high `impact_score` (throughput × latency)
-3. Check `p95_duration` and `p99_duration` for tail latency
-4. Inspect slow events: `GET /events.json?filter[identifier_id]=:id&sort=duration&direction=desc`
-5. Suggest: database optimization, caching, pagination
+2. **Iterate through ALL pages before prioritizing** - the highest-impact bottleneck might be on page 2+
+3. Focus on high `impact_score` (throughput × latency)
+4. Check `p95_duration` and `p99_duration` for tail latency
+5. Inspect slow events: `GET /events.json?filter[identifier_id]=:id&sort=duration&direction=desc`
+6. Suggest: database optimization, caching, pagination
 
 ### Debug Recurring Errors
 
-1. Fetch unresolved errors: `GET /errors.json`
-2. Sort by `occurrence_count` to prioritize
-3. Check `backtrace` for file:line locations
-4. Get occurrences: `GET /errors/:id/occurrences.json`
-5. Look for patterns in `context` (user_id, request_path, etc.)
-6. Suggest specific fixes based on stack trace and context
-7. Resolve when fixed: `PUT /errors/:id/resolve.json`
+1. Fetch unresolved errors: `GET /errors.json` (only shows active errors where `resolved_at` is null)
+2. **Fetch all pages to see complete error list** - an error with 100 occurrences on page 3 is more critical than one with 5 on page 1
+3. Sort by `occurrence_count` to prioritize
+4. Check `backtrace` for file:line locations
+5. Get occurrences: `GET /errors/:id/occurrences.json`
+6. Look for patterns in `context` (user_id, request_path, etc.)
+7. Suggest specific fixes based on stack trace and context
+8. Resolve when fixed: `PUT /errors/:id/resolve.json` (sets `resolved_at` timestamp, removing it from the default list)
 
 ### Daily Health Report
 
 1. Fetch yesterday's data with `filter[created_at_start]` and `filter[created_at_end]`
-2. Compare with prior period (day/week/month)
-3. Calculate percentage changes in throughput, latency, error rates
-4. Identify new vs. recurring errors
-5. Generate summary: traffic trends, latency changes, critical issues
+2. **Ensure complete data collection across all pages** - incomplete data will produce inaccurate trend analysis
+3. Compare with prior period (day/week/month)
+4. Calculate percentage changes in throughput, latency, error rates
+5. Identify new vs. recurring errors
+6. Generate summary: traffic trends, latency changes, critical issues
 
 ### Capacity Planning
 
@@ -142,3 +193,12 @@ curl <%= identifiers_url(format: :json, sort: 'impact_score', direction: 'desc',
 3. Track P95/P99 latency degradation over time
 4. Identify peak load periods
 5. Project scaling needs before reaching capacity limits
+
+## Common Pitfalls
+
+1. **Analyzing only page 1:** Most requests have >10 items. Always check `total_pages` and iterate (except for events - see #6)
+2. **Missing high-impact items:** Items ranked 11-20 might be more critical than items 1-10
+3. **Incomplete error tracking:** An error with 100 occurrences on page 3 is more important than one with 5 on page 1
+4. **Time zone assumptions:** Always use ISO 8601 UTC timestamps in filters
+5. **Ignoring tail latency:** p95/p99 metrics matter more than averages for user experience
+6. **Fetching all events pages:** Events can have millions of records. Use specific filters (`identifier_id`, date ranges) and limit pagination. Use `/performance` for aggregated metrics instead

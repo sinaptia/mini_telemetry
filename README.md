@@ -79,7 +79,6 @@ MiniTelemetry::Engine.middleware.use(Rack::Auth::Basic) do |username, password|
 end
 ```
 
-<<<<<<< HEAD
 ## Slow events detection
 
 MiniTelemetry automatically identifies slow events in your application by comparing event durations against configurable thresholds. This helps you quickly identify performance bottlenecks.
@@ -118,7 +117,6 @@ MiniTelemetry.slow_thresholds = {
 ```
 
 You can add thresholds for any event type that MiniTelemetry tracks. Events without a defined threshold won't be marked as slow.
-=======
 ## LLM-Friendly JSON Responses
 
 MiniTelemetry provides a dedicated API documentation endpoint designed for LLMs and automated systems to understand and interact with your telemetry data. This enables LLM-driven analysis for identifying performance bottlenecks, suggesting fixes for recurring errors, and generating actionable insights.
@@ -156,7 +154,6 @@ If you've configured authentication as described in the previous section, keep i
 
 - **HTTP Basic Auth** works out of the box with `curl -u username:password`
 - **Token-based auth** requires implementing a custom concern that authenticates JSON requests via bearer tokens while preserving cookie-based auth for the web UI
->>>>>>> 135a51b (Add API endpoints + LLM-friendliness)
 
 ## Contributing
 
